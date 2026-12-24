@@ -1,0 +1,58 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "black-vless-rus",
+      "name": "BLACK_VLESS_RUS (VLESS/Reality для РФ)",
+      "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS.txt",
+      "enabled": true,
+      "kind": "subscription",
+      "note": "Актуальные VLESS/Reality конфиги для обхода блокировок"
+    },
+    {
+      "id": "white-cidr-ru",
+      "name": "WHITE-CIDR-RU (обход белых списков)",
+      "url": "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/WHITE-CIDR-RU-all.txt",
+      "enabled": true,
+      "kind": "subscription",
+      "note": "Ноды для ограниченных мобильных сетей"
+    },
+    {
+      "id": "au1rxx-v2ray-b64",
+      "name": "Au1rxx Free VPN (Base64)",
+      "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt",
+      "enabled": true,
+      "kind": "subscription",
+      "note": "Крупный пул VLESS / VMess / Trojan / SS / Hysteria2"
+    },
+    {
+      "id": "nomorewalls",
+      "name": "NoMoreWalls (мультипротокол)",
+      "url": "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt",
+      "enabled": true,
+      "kind": "subscription",
+      "note": "Разнообразные бесплатные прокси-ноды"
+    },
+    {
+      "id": "zieng2-wl",
+      "name": "zieng2/wl vless_lite",
+      "url": "https://raw.githubusercontent.com/zieng2/wl/main/vless_lite.txt",
+      "enabled": true,
+      "kind": "subscription",
+      "note": "Лёгкий список VLESS"
+    },
+    {
+      "id": "mahdibland-merge",
+      "name": "V2RayAggregator (большой, 1.5 МБ)",
+      "url": "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge_base64.txt",
+      "enabled": false,
+      "kind": "subscription",
+      "note": "Очень крупный агрегатор (включайте при необходимости)"
+    }
+  ],
+  "probe_urls": [
+    "https://www.gstatic.com/generate_204",
+    "https://cp.cloudflare.com/generate_204"
+  ],
+  "fallback_ports": [443, 8443, 2053, 2083, 2087, 2096]
+}

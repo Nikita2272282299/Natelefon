@@ -1,0 +1,34 @@
+# Build outputs & caches
+/rust_core/target/
+/pc_app/target/
+/dist/
+/third_party/
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/local.properties
+/android/app/src/main/jniLibs/
+
+# APKs & binaries
+*.apk
+*.aab
+*.so
+*.exe
+*.zip
+*.tar.gz
+
+# Local / private runtime data (never commit user keys or caches!)
+/data/
+nodes_cache.json
+pc_settings.json
+sing-box-active.json
+sing-box-probe.json
+*.keystore
+*.jks
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

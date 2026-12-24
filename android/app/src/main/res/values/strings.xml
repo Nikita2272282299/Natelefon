@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Natelefon</string>
+    <string name="vpn_channel_name">Состояние VPN</string>
+    <string name="vpn_channel_desc">Фоновый мониторинг подключения и обхода DPI</string>
+</resources>

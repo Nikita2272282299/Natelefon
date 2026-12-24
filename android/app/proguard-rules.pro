@@ -1,0 +1,3 @@
+-keep class com.github.shadowsocks.bg.Tun2proxy { *; }
+-keep class app.natelefon.vpn.core.RustCore { *; }
+-keepattributes *Annotation*
