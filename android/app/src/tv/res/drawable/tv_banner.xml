@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Deep dark slate background -->
+    <path
+        android:fillColor="#0B0E14"
+        android:pathData="M0,0h320v180h-320z" />
+    <!-- Subtle elevated panel -->
+    <path
+        android:fillColor="#131822"
+        android:pathData="M18,18 L302,18 Q306,18 306,22 L306,158 Q306,162 302,162 L18,162 Q14,162 14,158 L14,22 Q14,18 18,18 Z" />
+    <!-- Accent top glow strip -->
+    <path
+        android:fillColor="#4CA8FF"
+        android:pathData="M14,22 Q14,18 18,18 L302,18 Q306,18 306,22 L306,24 L14,24 Z" />
+    <!-- Shield emblem left-center -->
+    <path
+        android:fillColor="#1A263A"
+        android:pathData="M86,44 A46,46 0 1,0 86,136 A46,46 0 1,0 86,44 Z" />
+    <path
+        android:fillColor="#4CA8FF"
+        android:pathData="M86,58 L61,68.5 L61,87.5 C61,104 71.5,119.5 86,123.5 C100.5,119.5 111,104 111,87.5 L111,68.5 L86,58 Z" />
+    <path
+        android:fillColor="#0E1420"
+        android:pathData="M86,66 L68.5,73.5 L68.5,87 C68.5,99.5 76,110.5 86,114 C96,110.5 103.5,99.5 103.5,87 L103.5,73.5 L86,66 Z" />
+    <path
+        android:fillColor="#2ED573"
+        android:pathData="M81.5,95.5 L74,88 L77.6,84.4 L81.5,88.3 L94.4,75.4 L98,79 L81.5,95.5 Z" />
+    <!-- Stylized TV badge bar on right (clean geometric blocks instead of font-dependent text) -->
+    <path
+        android:fillColor="#F1F5FB"
+        android:pathData="M154,68 h10 v44 h-10 z M164,68 l18,44 h-10 l-14,-35 z M178,68 h10 v44 h-10 z" />
+    <path
+        android:fillColor="#4CA8FF"
+        android:pathData="M202,68 h36 v9 h-13 v35 h-10 v-35 h-13 z" />
+    <path
+        android:fillColor="#4CA8FF"
+        android:pathData="M244,68 h11 l10,30 l10,-30 h11 l-16,44 h-10 z" />
+    <path
+        android:fillColor="#2ED573"
+        android:pathData="M154,122 h46 v5 h-46 z" />
+    <path
+        android:fillColor="#263044"
+        android:pathData="M208,122 h78 v5 h-78 z" />
+</vector>

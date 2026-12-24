@@ -9,17 +9,22 @@
 - **Android-оболочка (`android/`) — Kotlin + Jetpack Compose** (Material 3): UI, `VpnService`, раздельное туннелирование, уведомления и адаптивный watchdog.
 - **Движки туннеля:** `sing-box` v1.14.11 (протоколы шифрования, Reality, Hysteria2, TLS-фрагментация, DoH/DoT) и `tun2proxy` v0.8.10 (**Rust** библиотека для проброса Android TUN → SOCKS5).
 
-## Сборка под Android (APK)
+## Сборка под Android и Android TV (APK)
 
 ```powershell
-.\build.ps1
+.\build.ps1                  # мобильная версия (mobile): arm64-v8a, armeabi-v7a, x86_64, universal
+.\build.ps1 -Flavor tv       # версия для Android TV / Google TV (Leanback + пульт D-pad)
+.\build.ps1 -Flavor all      # собрать обе версии сразу
 ```
 
-Благодаря **ABI splits** Gradle создаёт компактные APK под каждую архитектуру (плюс универсальный):
-- `android\app\build\outputs\apk\debug\app-arm64-v8a-debug.apk` — компактный вариант для большинства современных телефонов (~35 МБ)
-- `android\app\build\outputs\apk\debug\app-armeabi-v7a-debug.apk`
-- `android\app\build\outputs\apk\debug\app-x86_64-debug.apk`
-- `android\app\build\outputs\apk\debug\app-universal-debug.apk`
+Артефакты появляются в:
+- `android\app\build\outputs\apk\mobile\debug\` (`app-mobile-arm64-v8a-debug.apk` ~45 МБ и др.)
+- `android\app\build\outputs\apk\tv\debug\` (`app-tv-arm64-v8a-debug.apk`, `app-tv-armeabi-v7a-debug.apk`, `app-tv-universal-debug.apk`)
+
+**Особенности Android TV (`app.natelefon.vpn.tv`):**
+- Поддержка `LEANBACK_LAUNCHER` и фирменного баннера `320×180` на главном экране TV.
+- Видимая рамка фокуса для пульта (D-pad / OK / Back), автофокус на кнопке подключения и безопасные отступы overscan.
+- Собираются отдельные APK под `arm64-v8a` (Shield, новые Google TV) и `armeabi-v7a` (Mi Box, недорогие TV-приставки).
 
 Полезные флаги:
 - `.\build.ps1 -Abis arm64-v8a` — собрать только под ARM64.

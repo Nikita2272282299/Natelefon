@@ -75,7 +75,7 @@ async fn main() {
             }
         }
         _ => {
-            println!("Natelefon PC v0.2.0");
+            println!("Natelefon PC v0.3.0");
             println!("Команды:");
             println!("  natelefon-pc.exe             — открыть тёмную панель управления (127.0.0.1)");
             println!("  natelefon-pc.exe scan        — найти и проверить рабочие ноды (HTTP 204)");

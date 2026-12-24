@@ -700,7 +700,7 @@ dependencies = [
 
 [[package]]
 name = "natelefon_core"
-version = "0.1.0"
+version = "0.3.0"
 dependencies = [
  "android_logger",
  "base64 0.22.1",

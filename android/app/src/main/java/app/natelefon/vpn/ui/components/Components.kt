@@ -36,13 +36,18 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -51,6 +56,28 @@ import androidx.compose.ui.unit.sp
 import app.natelefon.vpn.model.VpnStatus
 import app.natelefon.vpn.ui.theme.NatelefonColors
 
+/**
+ * Adds a crisp D-pad/remote focus outline and subtle scale for Android TV navigation.
+ * Invisible during normal touch use until a control receives keyboard/D-pad focus.
+ */
+fun Modifier.tvFocusRing(
+    shape: Shape = RoundedCornerShape(14.dp),
+    color: Color = NatelefonColors.Accent
+): Modifier = composed {
+    var focused by remember { mutableStateOf(false) }
+    val scale by animateFloatAsState(
+        targetValue = if (focused) 1.03f else 1f,
+        animationSpec = tween(120),
+        label = "tv_focus_scale"
+    )
+    this
+        .scale(scale)
+        .onFocusChanged { focused = it.isFocused }
+        .then(
+            if (focused) Modifier.border(2.5.dp, color, shape) else Modifier
+        )
+}
+
 @Composable
 fun PowerConnectButton(
     status: VpnStatus,
@@ -58,10 +85,15 @@ fun PowerConnectButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var isFocused by remember { mutableStateOf(false) }
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
-        targetValue = if (pressed && enabled) 0.96f else 1f,
+        targetValue = when {
+            pressed && enabled -> 0.96f
+            isFocused -> 1.05f
+            else -> 1f
+        },
         animationSpec = tween(durationMillis = 150),
         label = "press_scale"
     )
@@ -158,10 +190,11 @@ fun PowerConnectButton(
                     )
                 )
                 .border(
-                    width = 2.dp,
-                    color = ringColor.copy(alpha = if (status == VpnStatus.DISCONNECTED) 0.55f else 0.95f),
+                    width = if (isFocused) 4.dp else 2.dp,
+                    color = if (isFocused) Color.White else ringColor.copy(alpha = if (status == VpnStatus.DISCONNECTED) 0.55f else 0.95f),
                     shape = CircleShape
                 )
+                .onFocusChanged { isFocused = it.isFocused }
                 .clickable(
                     enabled = enabled,
                     interactionSource = interactionSource,

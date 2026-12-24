@@ -52,6 +52,7 @@ import app.natelefon.vpn.model.VpnNode
 import app.natelefon.vpn.ui.components.PingBadge
 import app.natelefon.vpn.ui.components.TagChip
 import app.natelefon.vpn.ui.components.protocolAccent
+import app.natelefon.vpn.ui.components.tvFocusRing
 import app.natelefon.vpn.ui.theme.NatelefonColors
 
 private val NODE_FILTERS = listOf("Все", "Рабочие", "REALITY", "HY2", "SS-2022", "VLESS", "Trojan", "VMess", "WG")
@@ -271,6 +272,7 @@ private fun NodeRow(
         border = BorderStroke(1.dp, borderColor),
         modifier = Modifier
             .fillMaxWidth()
+            .tvFocusRing(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
     ) {
         Column(modifier = Modifier.padding(12.dp)) {

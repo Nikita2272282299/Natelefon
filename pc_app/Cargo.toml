@@ -1,6 +1,6 @@
 [package]
 name = "natelefon-pc"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 description = "Lightweight cross-platform desktop client for Natelefon VPN (shared Rust core + sing-box)"
 

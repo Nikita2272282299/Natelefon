@@ -30,9 +30,13 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -40,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.natelefon.vpn.BuildConfig
 import app.natelefon.vpn.model.AppSettings
 import app.natelefon.vpn.model.BypassMode
 import app.natelefon.vpn.model.LogEntry
@@ -52,6 +57,7 @@ import app.natelefon.vpn.ui.components.PingBadge
 import app.natelefon.vpn.ui.components.PowerConnectButton
 import app.natelefon.vpn.ui.components.TagChip
 import app.natelefon.vpn.ui.components.protocolAccent
+import app.natelefon.vpn.ui.components.tvFocusRing
 import app.natelefon.vpn.ui.theme.NatelefonColors
 
 @Composable
@@ -75,12 +81,20 @@ fun HomeScreen(
         ?: nodes.firstOrNull()
     val aliveCount = nodes.count { it.health?.alive == true && it.health?.tlsMs != null }
     val scroll = rememberScrollState()
+    val powerFocus = remember { FocusRequester() }
+    val horizPad = if (BuildConfig.IS_TV) 28.dp else 16.dp
+
+    LaunchedEffect(Unit) {
+        if (BuildConfig.IS_TV) {
+            runCatching { powerFocus.requestFocus() }
+        }
+    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(scroll)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(horizontal = horizPad, vertical = 14.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // Header row
@@ -91,7 +105,7 @@ fun HomeScreen(
         ) {
             Column {
                 Text(
-                    text = "Natelefon",
+                    text = if (BuildConfig.IS_TV) "Natelefon TV" else "Natelefon",
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = (-0.4).sp,
@@ -107,7 +121,9 @@ fun HomeScreen(
                 shape = RoundedCornerShape(12.dp),
                 color = NatelefonColors.Surface,
                 border = BorderStroke(1.dp, NatelefonColors.Divider),
-                modifier = Modifier.clickable(enabled = !isRefreshing, onClick = onRefreshClick)
+                modifier = Modifier
+                    .tvFocusRing(RoundedCornerShape(12.dp))
+                    .clickable(enabled = !isRefreshing, onClick = onRefreshClick)
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -136,7 +152,8 @@ fun HomeScreen(
         // Main Power button
         PowerConnectButton(
             status = vpnState.status,
-            onClick = onPrimaryClick
+            onClick = onPrimaryClick,
+            modifier = Modifier.focusRequester(powerFocus)
         )
 
         Spacer(Modifier.height(10.dp))
@@ -208,7 +225,9 @@ fun HomeScreen(
                             1.dp,
                             if (active) NatelefonColors.Accent else NatelefonColors.Divider
                         ),
-                        modifier = Modifier.clickable { onModeChange(mode) }
+                        modifier = Modifier
+                            .tvFocusRing(RoundedCornerShape(12.dp))
+                            .clickable { onModeChange(mode) }
                     ) {
                         Text(
                             text = mode.labelRu,
@@ -225,7 +244,11 @@ fun HomeScreen(
         Spacer(Modifier.height(14.dp))
 
         // Active / Selected Node card
-        DarkCard(modifier = Modifier.clickable { onOpenNodes() }) {
+        DarkCard(
+            modifier = Modifier
+                .tvFocusRing(RoundedCornerShape(20.dp))
+                .clickable { onOpenNodes() }
+        ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -279,6 +302,7 @@ fun HomeScreen(
                         color = NatelefonColors.SurfaceElevated,
                         modifier = Modifier
                             .padding(start = 8.dp)
+                            .tvFocusRing(RoundedCornerShape(10.dp))
                             .clickable(onClick = onNextNodeClick)
                     ) {
                         Row(
